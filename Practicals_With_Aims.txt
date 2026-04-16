@@ -1,0 +1,717 @@
+================================================================
+   DESIGN AND ANALYSIS OF ALGORITHMS – PRACTICAL FILE
+================================================================
+
+
+================================================================
+PRACTICAL 1
+AIM: To rank students for admission by sorting scores using
+     Bubble Sort and display the top 10 candidates.
+================================================================
+
+```java
+import java.util.Arrays;
+public class BubbleSort {
+    public static void main(String[] args) {
+        int[] scores = {72, 85, 91, 60, 78, 95, 88, 55, 76, 83,
+                        70, 92, 64, 89, 74, 98, 66, 81, 87, 73};
+        int n = scores.length;
+
+        // Bubble Sort (Descending)
+        for (int i = 0; i < n - 1; i++)
+            for (int j = 0; j < n - i - 1; j++)
+                if (scores[j] < scores[j + 1]) {
+                    int t = scores[j]; scores[j] = scores[j + 1]; scores[j + 1] = t;
+                }
+
+        System.out.println("Top 10 Admission Candidates (Ranked by Score):");
+        for (int i = 0; i < 10; i++)
+            System.out.println("Rank " + (i + 1) + ": " + scores[i]);
+    }
+}
+```
+
+
+================================================================
+PRACTICAL 2
+AIM: To shortlist internship candidates by sorting test scores
+     using Selection Sort and display the top 10 students.
+================================================================
+
+```java
+import java.util.Arrays;
+public class SelectionSort {
+    public static void main(String[] args) {
+        int[] scores = {64, 25, 12, 22, 11, 90, 45, 78, 55, 88,
+                        33, 67, 72, 19, 84, 50, 61, 39, 95, 48};
+        int n = scores.length;
+
+        // Selection Sort (Descending)
+        for (int i = 0; i < n - 1; i++) {
+            int maxIdx = i;
+            for (int j = i + 1; j < n; j++)
+                if (scores[j] > scores[maxIdx]) maxIdx = j;
+            int t = scores[maxIdx]; scores[maxIdx] = scores[i]; scores[i] = t;
+        }
+
+        System.out.println("Top 10 Internship Candidates (Ranked by Test Score):");
+        for (int i = 0; i < 10; i++)
+            System.out.println("Rank " + (i + 1) + ": " + scores[i]);
+    }
+}
+```
+
+
+================================================================
+PRACTICAL 3
+AIM: To generate a competitive exam leaderboard by sorting scores
+     using Insertion Sort and display the top 10 rank holders.
+================================================================
+
+```java
+import java.util.Arrays;
+public class InsertionSort {
+    public static void main(String[] args) {
+        int[] scores = {12, 11, 13, 5, 6, 88, 74, 95, 63, 82,
+                        71, 90, 55, 78, 66, 47, 59, 84, 39, 77};
+        int n = scores.length;
+
+        // Insertion Sort (Descending)
+        for (int i = 1; i < n; i++) {
+            int key = scores[i], j = i - 1;
+            while (j >= 0 && scores[j] < key) { scores[j + 1] = scores[j]; j--; }
+            scores[j + 1] = key;
+        }
+
+        System.out.println("Competitive Exam Leaderboard – Top 10 Rank Holders:");
+        for (int i = 0; i < 10; i++)
+            System.out.println("Rank " + (i + 1) + ": " + scores[i]);
+    }
+}
+```
+
+
+================================================================
+PRACTICAL 4
+AIM: To identify placement-eligible students by sorting aptitude
+     scores using Bubble Sort and display the top performers.
+================================================================
+
+```java
+import java.util.Arrays;
+public class PlacementBubbleSort {
+    public static void main(String[] args) {
+        int[] scores = {55, 72, 88, 45, 91, 63, 78, 85, 50, 95,
+                        60, 74, 82, 38, 69, 76, 93, 58, 47, 80};
+        int n = scores.length;
+        int cutoff = 70; // Minimum score for placement eligibility
+
+        // Bubble Sort (Descending)
+        for (int i = 0; i < n - 1; i++)
+            for (int j = 0; j < n - i - 1; j++)
+                if (scores[j] < scores[j + 1]) {
+                    int t = scores[j]; scores[j] = scores[j + 1]; scores[j + 1] = t;
+                }
+
+        System.out.println("Placement-Eligible Students (Score >= " + cutoff + "):");
+        int rank = 1;
+        for (int s : scores)
+            if (s >= cutoff) System.out.println("Rank " + (rank++) + ": Score = " + s);
+    }
+}
+```
+
+
+================================================================
+PRACTICAL 5
+AIM: To rank learners on an online platform by sorting quiz
+     scores using Selection Sort and display the top 10 learners.
+================================================================
+
+```java
+public class OnlinePlatformSelectionSort {
+    public static void main(String[] args) {
+        int[] scores = {88, 45, 72, 95, 60, 83, 77, 55, 91, 68,
+                        50, 87, 62, 79, 93, 41, 75, 84, 66, 58};
+        int n = scores.length;
+
+        // Selection Sort (Descending)
+        for (int i = 0; i < n - 1; i++) {
+            int maxIdx = i;
+            for (int j = i + 1; j < n; j++)
+                if (scores[j] > scores[maxIdx]) maxIdx = j;
+            int t = scores[maxIdx]; scores[maxIdx] = scores[i]; scores[i] = t;
+        }
+
+        System.out.println("Top 10 Online Learners (Ranked by Quiz Score):");
+        for (int i = 0; i < 10; i++)
+            System.out.println("Rank " + (i + 1) + ": " + scores[i]);
+    }
+}
+```
+
+
+================================================================
+PRACTICAL 6
+AIM: To select top athletes by sorting performance scores using
+     Insertion Sort and display the top 10 players.
+================================================================
+
+```java
+public class AthletesInsertionSort {
+    public static void main(String[] args) {
+        int[] scores = {78, 92, 55, 88, 63, 71, 95, 47, 84, 76,
+                        60, 89, 52, 73, 97, 66, 81, 43, 85, 70};
+        int n = scores.length;
+
+        // Insertion Sort (Descending)
+        for (int i = 1; i < n; i++) {
+            int key = scores[i], j = i - 1;
+            while (j >= 0 && scores[j] < key) { scores[j + 1] = scores[j]; j--; }
+            scores[j + 1] = key;
+        }
+
+        System.out.println("Top 10 Athletes (Ranked by Performance Score):");
+        for (int i = 0; i < 10; i++)
+            System.out.println("Rank " + (i + 1) + ": Score = " + scores[i]);
+    }
+}
+```
+
+
+================================================================
+PRACTICAL 7
+AIM: To arrange library books by sorting accession numbers using
+     Insertion Sort and display the ordered list.
+================================================================
+
+```java
+import java.util.Arrays;
+public class LibraryInsertionSort {
+    public static void main(String[] args) {
+        int[] accNo = {1045, 1003, 1078, 1012, 1056, 1034, 1089, 1021,
+                       1067, 1009, 1043, 1072, 1016, 1051, 1028};
+
+        // Insertion Sort (Ascending)
+        for (int i = 1; i < accNo.length; i++) {
+            int key = accNo[i], j = i - 1;
+            while (j >= 0 && accNo[j] > key) { accNo[j + 1] = accNo[j]; j--; }
+            accNo[j + 1] = key;
+        }
+
+        System.out.println("Library Books Ordered by Accession Number:");
+        for (int i = 0; i < accNo.length; i++)
+            System.out.println((i + 1) + ". Accession No: " + accNo[i]);
+    }
+}
+```
+
+
+================================================================
+PRACTICAL 8
+AIM: To find the Greatest Common Divisor (GCD) of two numbers
+     to simplify ratios using Euclid's iterative method.
+================================================================
+
+```java
+import java.util.Scanner;
+public class GCD {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int a = sc.nextInt(), b = sc.nextInt();
+        while (b != 0) { int t = b; b = a % b; a = t; }
+        System.out.println("GCD = " + a);
+    }
+}
+```
+
+
+================================================================
+PRACTICAL 9
+AIM: To generate the Fibonacci sequence to model progressive
+     growth patterns using an iterative approach.
+================================================================
+
+```java
+import java.util.Scanner;
+public class Fibonacci {
+    public static void main(String[] args) {
+        int n = new Scanner(System.in).nextInt();
+        int a = 0, b = 1;
+        for (int i = 0; i < n; i++) {
+            System.out.print(a + " ");
+            int t = a + b; a = b; b = t;
+        }
+    }
+}
+```
+
+
+================================================================
+PRACTICAL 10
+AIM: To search for a specific element in an unsorted list using
+     Sequential (Linear) Search.
+================================================================
+
+```java
+import java.util.Scanner;
+public class LinearSearch {
+    public static void main(String[] args) {
+        int[] arr = {10, 25, 3, 47, 8, 99};
+        int key = new Scanner(System.in).nextInt();
+        for (int i = 0; i < arr.length; i++)
+            if (arr[i] == key) { System.out.println("Found at index " + i); return; }
+        System.out.println("Not found");
+    }
+}
+```
+
+
+================================================================
+PRACTICAL 11
+AIM: To locate a target element in a sorted array using
+     Binary Search (Iterative Approach).
+================================================================
+
+```java
+import java.util.Scanner;
+public class BinarySearchIterative {
+    public static void main(String[] args) {
+        int[] arr = {2, 5, 8, 12, 16, 23, 38, 56};
+        int key = new Scanner(System.in).nextInt();
+        int low = 0, high = arr.length - 1;
+        while (low <= high) {
+            int mid = (low + high) / 2;
+            if (arr[mid] == key) { System.out.println("Found at index " + mid); return; }
+            else if (arr[mid] < key) low = mid + 1;
+            else high = mid - 1;
+        }
+        System.out.println("Not found");
+    }
+}
+```
+
+
+================================================================
+PRACTICAL 12
+AIM: To sort a list of elements efficiently using the
+     Merge Sort algorithm (Divide and Conquer).
+================================================================
+
+```java
+import java.util.Arrays;
+public class MergeSort {
+    static void merge(int[] a, int l, int m, int r) {
+        int[] L = Arrays.copyOfRange(a, l, m + 1);
+        int[] R = Arrays.copyOfRange(a, m + 1, r + 1);
+        int i = 0, j = 0, k = l;
+        while (i < L.length && j < R.length) a[k++] = L[i] <= R[j] ? L[i++] : R[j++];
+        while (i < L.length) a[k++] = L[i++];
+        while (j < R.length) a[k++] = R[j++];
+    }
+    static void mergeSort(int[] a, int l, int r) {
+        if (l < r) { int m = (l + r) / 2; mergeSort(a, l, m); mergeSort(a, m + 1, r); merge(a, l, m, r); }
+    }
+    public static void main(String[] args) {
+        int[] arr = {38, 27, 43, 3, 9, 82, 10};
+        mergeSort(arr, 0, arr.length - 1);
+        System.out.println(Arrays.toString(arr));
+    }
+}
+```
+
+
+================================================================
+PRACTICAL 13
+AIM: To arrange elements based on priority using the
+     Heap Sort algorithm.
+================================================================
+
+```java
+import java.util.Arrays;
+public class HeapSort {
+    static void heapify(int[] a, int n, int i) {
+        int largest = i, l = 2*i+1, r = 2*i+2;
+        if (l < n && a[l] > a[largest]) largest = l;
+        if (r < n && a[r] > a[largest]) largest = r;
+        if (largest != i) {
+            int t = a[i]; a[i] = a[largest]; a[largest] = t;
+            heapify(a, n, largest);
+        }
+    }
+    public static void main(String[] args) {
+        int[] arr = {12, 11, 13, 5, 6, 7};
+        int n = arr.length;
+        for (int i = n/2 - 1; i >= 0; i--) heapify(arr, n, i);     // build heap
+        for (int i = n - 1; i > 0; i--) {
+            int t = arr[0]; arr[0] = arr[i]; arr[i] = t;             // extract max
+            heapify(arr, i, 0);
+        }
+        System.out.println(Arrays.toString(arr));
+    }
+}
+```
+
+
+================================================================
+PRACTICAL 14
+AIM: To sort a dataset quickly using the Quick Sort algorithm
+     with a fixed pivot (Lomuto partition scheme).
+================================================================
+
+```java
+import java.util.Arrays;
+public class QuickSort {
+    static int partition(int[] a, int l, int h) {
+        int pivot = a[h], i = l - 1;
+        for (int j = l; j < h; j++)
+            if (a[j] <= pivot) { i++; int t = a[i]; a[i] = a[j]; a[j] = t; }
+        int t = a[i + 1]; a[i + 1] = a[h]; a[h] = t;
+        return i + 1;
+    }
+    static void quickSort(int[] a, int l, int h) {
+        if (l < h) { int pi = partition(a, l, h); quickSort(a, l, pi - 1); quickSort(a, pi + 1, h); }
+    }
+    public static void main(String[] args) {
+        int[] arr = {10, 7, 8, 9, 1, 5};
+        quickSort(arr, 0, arr.length - 1);
+        System.out.println(Arrays.toString(arr));
+    }
+}
+```
+
+
+================================================================
+PRACTICAL 15
+AIM: To improve sorting efficiency using Randomized Quick Sort
+     by selecting a random pivot to reduce worst-case occurrences.
+================================================================
+
+```java
+import java.util.*;
+public class RandomQuickSort {
+    static Random rand = new Random();
+    static int partition(int[] a, int l, int h) {
+        int r = l + rand.nextInt(h - l + 1);
+        int t = a[r]; a[r] = a[h]; a[h] = t;  // swap random with last
+        int pivot = a[h], i = l - 1;
+        for (int j = l; j < h; j++)
+            if (a[j] <= pivot) { i++; t = a[i]; a[i] = a[j]; a[j] = t; }
+        t = a[i + 1]; a[i + 1] = a[h]; a[h] = t;
+        return i + 1;
+    }
+    static void quickSort(int[] a, int l, int h) {
+        if (l < h) { int pi = partition(a, l, h); quickSort(a, l, pi - 1); quickSort(a, pi + 1, h); }
+    }
+    public static void main(String[] args) {
+        int[] arr = {10, 7, 8, 9, 1, 5};
+        quickSort(arr, 0, arr.length - 1);
+        System.out.println(Arrays.toString(arr));
+    }
+}
+```
+
+
+================================================================
+PRACTICAL 16
+AIM: To maximize profit by selecting items within a given
+     capacity using the Fractional Knapsack greedy algorithm.
+================================================================
+
+```java
+import java.util.Arrays;
+public class FractionalKnapsack {
+    public static void main(String[] args) {
+        int[] wt  = {10, 20, 30};
+        int[] val = {60, 100, 120};
+        int W = 50, n = wt.length;
+        Integer[] idx = {0, 1, 2};
+        Arrays.sort(idx, (a, b) -> Double.compare((double)val[b]/wt[b], (double)val[a]/wt[a]));
+        double profit = 0;
+        for (int i : idx) {
+            if (W >= wt[i]) { profit += val[i]; W -= wt[i]; }
+            else { profit += (double) val[i] / wt[i] * W; break; }
+        }
+        System.out.printf("Max Profit = %.2f%n", profit);
+    }
+}
+```
+
+
+================================================================
+PRACTICAL 17
+AIM: To schedule jobs to maximize total profit within given
+     deadlines using the Job Sequencing with Deadline algorithm.
+================================================================
+
+```java
+import java.util.Arrays;
+public class JobScheduling {
+    public static void main(String[] args) {
+        char[] jobs = {'a','b','c','d','e'};
+        int[] deadline = {2,1,2,1,3};
+        int[] profit   = {100,19,27,25,15};
+        int n = jobs.length, maxD = Arrays.stream(deadline).max().getAsInt();
+        Integer[] idx = new Integer[n];
+        for (int i = 0; i < n; i++) idx[i] = i;
+        Arrays.sort(idx, (a, b) -> profit[b] - profit[a]);
+
+        int[] slot = new int[maxD + 1];   // 0 = free
+        Arrays.fill(slot, -1);
+        int totalProfit = 0;
+        for (int i : idx)
+            for (int j = deadline[i]; j > 0; j--)
+                if (slot[j] == -1) { slot[j] = i; totalProfit += profit[i]; break; }
+
+        System.out.print("Scheduled: ");
+        for (int j = 1; j <= maxD; j++) if (slot[j] != -1) System.out.print(jobs[slot[j]] + " ");
+        System.out.println("\nTotal Profit = " + totalProfit);
+    }
+}
+```
+
+
+================================================================
+PRACTICAL 18
+AIM: To construct a Minimum Spanning Tree (MST) from a weighted
+     graph using Kruskal's Algorithm with Union-Find.
+================================================================
+
+```java
+import java.util.Arrays;
+public class Kruskal {
+    static int[] parent, rank;
+    static int find(int x) { return parent[x] == x ? x : (parent[x] = find(parent[x])); }
+    static void union(int a, int b) {
+        int pa = find(a), pb = find(b);
+        if (rank[pa] < rank[pb]) parent[pa] = pb;
+        else if (rank[pa] > rank[pb]) parent[pb] = pa;
+        else { parent[pb] = pa; rank[pa]++; }
+    }
+    public static void main(String[] args) {
+        int V = 4;
+        int[][] edges = {{0,1,10},{0,2,6},{0,3,5},{1,3,15},{2,3,4}}; // u,v,w
+        Arrays.sort(edges, (a, b) -> a[2] - b[2]);
+        parent = new int[V]; rank = new int[V];
+        for (int i = 0; i < V; i++) parent[i] = i;
+        int cost = 0;
+        System.out.println("MST Edges:");
+        for (int[] e : edges)
+            if (find(e[0]) != find(e[1])) { union(e[0], e[1]); cost += e[2]; System.out.println(e[0]+"--"+e[1]+" : "+e[2]); }
+        System.out.println("Total Cost = " + cost);
+    }
+}
+```
+
+
+================================================================
+PRACTICAL 19
+AIM: To build a minimum cost spanning tree from a weighted
+     undirected graph using Prim's Algorithm.
+================================================================
+
+```java
+public class Prims {
+    public static void main(String[] args) {
+        int V = 5;
+        int[][] graph = {
+            {0,2,0,6,0},{2,0,3,8,5},{0,3,0,0,7},{6,8,0,0,9},{0,5,7,9,0}
+        };
+        int[] key = new int[V], parent = new int[V];
+        boolean[] inMST = new boolean[V];
+        java.util.Arrays.fill(key, Integer.MAX_VALUE);
+        key[0] = 0; parent[0] = -1;
+        for (int i = 0; i < V - 1; i++) {
+            int u = -1;
+            for (int v = 0; v < V; v++) if (!inMST[v] && (u == -1 || key[v] < key[u])) u = v;
+            inMST[u] = true;
+            for (int v = 0; v < V; v++)
+                if (graph[u][v] != 0 && !inMST[v] && graph[u][v] < key[v]) { key[v] = graph[u][v]; parent[v] = u; }
+        }
+        int cost = 0;
+        System.out.println("MST Edges:");
+        for (int i = 1; i < V; i++) { System.out.println(parent[i]+"--"+i+" : "+key[i]); cost += key[i]; }
+        System.out.println("Total Cost = " + cost);
+    }
+}
+```
+
+
+================================================================
+PRACTICAL 20
+AIM: To find the shortest path from a source node to all other
+     nodes in a weighted graph using Dijkstra's Algorithm.
+================================================================
+
+```java
+public class Dijkstra {
+    public static void main(String[] args) {
+        int V = 5, src = 0;
+        int[][] g = {{0,10,0,0,5},{0,0,1,0,2},{0,0,0,4,0},{7,0,6,0,0},{0,3,9,2,0}};
+        int[] dist = new int[V]; boolean[] visited = new boolean[V];
+        java.util.Arrays.fill(dist, Integer.MAX_VALUE); dist[src] = 0;
+        for (int i = 0; i < V - 1; i++) {
+            int u = -1;
+            for (int v = 0; v < V; v++) if (!visited[v] && (u == -1 || dist[v] < dist[u])) u = v;
+            visited[u] = true;
+            for (int v = 0; v < V; v++)
+                if (!visited[v] && g[u][v] != 0 && dist[u] + g[u][v] < dist[v])
+                    dist[v] = dist[u] + g[u][v];
+        }
+        System.out.println("Vertex\tDistance from Source");
+        for (int i = 0; i < V; i++) System.out.println(i + "\t" + dist[i]);
+    }
+}
+```
+
+
+================================================================
+PRACTICAL 21
+AIM: To solve the N-Queens problem using backtracking to place
+     N queens on an N×N chessboard such that no two queens
+     attack each other (demonstrated for N=8).
+================================================================
+
+```java
+public class NQueens {
+    static int N = 8;
+    static boolean isSafe(int[] board, int row, int col) {
+        for (int i = 0; i < row; i++)
+            if (board[i] == col || Math.abs(board[i] - col) == Math.abs(i - row)) return false;
+        return true;
+    }
+    static void solve(int[] board, int row) {
+        if (row == N) {
+            for (int col : board) System.out.print(col + " ");
+            System.out.println();
+            return;
+        }
+        for (int col = 0; col < N; col++)
+            if (isSafe(board, row, col)) { board[row] = col; solve(board, row + 1); board[row] = -1; }
+    }
+    public static void main(String[] args) { solve(new int[N], 0); }
+}
+```
+
+
+================================================================
+PRACTICAL 22
+AIM: To implement a solution for the 8-Queens problem to place
+     8 queens on a chessboard without conflicts using an
+     optimized backtracking approach.
+================================================================
+
+```java
+public class EightQueens {
+    static final int N = 8;
+    static boolean[] col = new boolean[N];
+    static boolean[] diag1 = new boolean[2 * N - 1]; // row - col + N - 1
+    static boolean[] diag2 = new boolean[2 * N - 1]; // row + col
+    static int[] board = new int[N];
+    static int count = 0;
+
+    static void solve(int row) {
+        if (row == N) {
+            count++;
+            System.out.print("Solution " + count + ": ");
+            for (int c : board) System.out.print((c + 1) + " ");
+            System.out.println();
+            return;
+        }
+        for (int c = 0; c < N; c++) {
+            if (!col[c] && !diag1[row - c + N - 1] && !diag2[row + c]) {
+                col[c] = diag1[row - c + N - 1] = diag2[row + c] = true;
+                board[row] = c;
+                solve(row + 1);
+                col[c] = diag1[row - c + N - 1] = diag2[row + c] = false;
+            }
+        }
+    }
+    public static void main(String[] args) {
+        solve(0);
+        System.out.println("Total solutions for 8-Queens = " + count);
+    }
+}
+```
+
+
+================================================================
+PRACTICAL 23
+AIM: To place 4 queens on a 4×4 chessboard such that no two
+     queens attack each other using an efficient backtracking
+     algorithmic approach.
+================================================================
+
+```java
+public class FourQueens {
+    static final int N = 4;
+    static boolean[] col = new boolean[N];
+    static boolean[] diag1 = new boolean[2 * N - 1];
+    static boolean[] diag2 = new boolean[2 * N - 1];
+    static int[] board = new int[N];
+    static int count = 0;
+
+    static void solve(int row) {
+        if (row == N) {
+            count++;
+            System.out.print("Solution " + count + ": ");
+            for (int c : board) System.out.print((c + 1) + " ");
+            System.out.println();
+
+            // Print board visualization
+            for (int r = 0; r < N; r++) {
+                for (int c = 0; c < N; c++)
+                    System.out.print(board[r] == c ? " Q " : " . ");
+                System.out.println();
+            }
+            System.out.println();
+            return;
+        }
+        for (int c = 0; c < N; c++) {
+            if (!col[c] && !diag1[row - c + N - 1] && !diag2[row + c]) {
+                col[c] = diag1[row - c + N - 1] = diag2[row + c] = true;
+                board[row] = c;
+                solve(row + 1);
+                col[c] = diag1[row - c + N - 1] = diag2[row + c] = false;
+            }
+        }
+    }
+    public static void main(String[] args) {
+        solve(0);
+        System.out.println("Total solutions for 4-Queens on 4x4 board = " + count);
+    }
+}
+```
+
+
+================================================================
+          ALGORITHM COMPLEXITY QUICK REFERENCE
+================================================================
+
+ #  | Practical / Algorithm          | Technique       | Time Complexity
+----|--------------------------------|-----------------|----------------
+ 1  | Admission Ranking (Bubble)     | Bubble Sort     | O(n²)
+ 2  | Internship Shortlist (Select.) | Selection Sort  | O(n²)
+ 3  | Exam Leaderboard (Insertion)   | Insertion Sort  | O(n²)
+ 4  | Placement Eligible (Bubble)    | Bubble Sort     | O(n²)
+ 5  | Online Learner Rank (Select.)  | Selection Sort  | O(n²)
+ 6  | Top Athletes (Insertion)       | Insertion Sort  | O(n²)
+ 7  | Library Books (Insertion)      | Insertion Sort  | O(n²)
+ 8  | GCD                            | Euclid's Method | O(log n)
+ 9  | Fibonacci                      | Iterative       | O(n)
+10  | Linear Search                  | Sequential Scan | O(n)
+11  | Binary Search                  | Divide & Conquer| O(log n)
+12  | Merge Sort                     | Divide & Conquer| O(n log n)
+13  | Heap Sort                      | Heap / Priority | O(n log n)
+14  | Quick Sort (Fixed Pivot)       | Divide & Conquer| O(n log n) avg
+15  | Randomized Quick Sort          | D&C + Random    | O(n log n) exp
+16  | Fractional Knapsack            | Greedy          | O(n log n)
+17  | Job Sequencing with Deadline   | Greedy          | O(n²)
+18  | Kruskal's MST                  | Greedy + UF     | O(E log E)
+19  | Prim's MST                     | Greedy          | O(V²)
+20  | Dijkstra's Shortest Path       | Greedy          | O(V²)
+21  | N-Queens (N=8) Backtracking    | Backtracking    | O(N!)
+22  | 8-Queens Optimized             | Backtracking    | O(N!)
+23  | 4-Queens on 4×4 Board          | Backtracking    | O(N!)
+
+================================================================
